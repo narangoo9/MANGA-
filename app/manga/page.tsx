@@ -235,7 +235,11 @@ export default function MangaListPage() {
               onSubmit={handleSearchSubmit}
               style={{ display: "flex", gap: "8px", flexWrap: "wrap", alignItems: "center" }}
             >
+              <label htmlFor="genre-select" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0,0,0,0)", whiteSpace: "nowrap" }}>
+                Genre
+              </label>
               <select
+                id="genre-select"
                 value={genre}
                 onChange={(event) => {
                   setGenre(event.target.value);
@@ -251,6 +255,7 @@ export default function MangaListPage() {
                   letterSpacing: "0.5px",
                   outline: "none",
                   height: "42px",
+                  cursor: "pointer",
                 }}
               >
                 <option value="">All Genres</option>
@@ -261,9 +266,13 @@ export default function MangaListPage() {
                 ))}
               </select>
 
+              <label htmlFor="search-input" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0,0,0,0)", whiteSpace: "nowrap" }}>
+                Search manga titles
+              </label>
               <input
+                id="search-input"
                 className="input-field"
-                type="text"
+                type="search"
                 placeholder="Search titles..."
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
@@ -600,6 +609,7 @@ export default function MangaListPage() {
             <button
               className="btn-secondary"
               disabled={!pagination.hasPrevPage}
+              aria-label="Go to previous page"
               onClick={() => setPage((current) => current - 1)}
               style={{ padding: "10px 24px", opacity: pagination.hasPrevPage ? 1 : 0.3 }}
             >
@@ -608,6 +618,8 @@ export default function MangaListPage() {
 
             <div style={{ textAlign: "center" }}>
               <span
+                aria-live="polite"
+                aria-label={`Page ${pagination.page} of ${pagination.totalPages}`}
                 style={{
                   fontFamily: "'Space Mono', monospace",
                   fontSize: "11px",
@@ -622,6 +634,7 @@ export default function MangaListPage() {
             <button
               className="btn-secondary"
               disabled={!pagination.hasNextPage}
+              aria-label="Go to next page"
               onClick={() => setPage((current) => current + 1)}
               style={{ padding: "10px 24px", opacity: pagination.hasNextPage ? 1 : 0.3 }}
             >

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import GridBackground from "./components/GridBackground";
+import CursorLight from "./components/Cursor";
 
 export const metadata: Metadata = {
   title: "MangaVault - Curated Manga Reading",
@@ -15,6 +16,7 @@ export default function RootLayout({
     <html lang="en">
       <body style={{ position: "relative", minHeight: "100vh" }}>
         <GridBackground />
+        <CursorLight />
         <div style={{ position: "relative", zIndex: 1 }}>{children}</div>
       </body>
     </html>

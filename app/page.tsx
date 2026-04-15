@@ -55,6 +55,7 @@ export default function HomePage() {
   return (
     <main style={{ minHeight: "100vh", background: "transparent" }}>
       <nav
+        aria-label="Main navigation"
         style={{
           borderBottom: "1px solid var(--border)",
           padding: "20px 40px",
@@ -68,13 +69,13 @@ export default function HomePage() {
           zIndex: 50,
         }}
       >
-        <h1
+        <span
           className="glitch-text"
-          style={{ fontSize: "16px", letterSpacing: "4px", display: "inline-block" }}
+          style={{ fontSize: "16px", letterSpacing: "4px", display: "inline-block", fontFamily: "'Cinzel Decorative', cursive" }}
         >
           <span style={{ color: "var(--accent-red)" }}>MANGA</span>
           <span style={{ color: "var(--accent-gold)" }}>VAULT</span>
-        </h1>
+        </span>
 
         <div style={{ display: "flex", gap: "32px", alignItems: "center" }}>
           <Link href="/auth/login" className="nav-link">
@@ -100,6 +101,7 @@ export default function HomePage() {
         }}
       >
         <div
+          aria-hidden="true"
           style={{
             position: "absolute",
             top: "60px",
@@ -112,6 +114,7 @@ export default function HomePage() {
           }}
         />
         <div
+          aria-hidden="true"
           style={{
             position: "absolute",
             top: "60px",
@@ -124,6 +127,7 @@ export default function HomePage() {
           }}
         />
         <div
+          aria-hidden="true"
           style={{
             position: "absolute",
             bottom: "30px",
@@ -136,6 +140,7 @@ export default function HomePage() {
           }}
         />
         <div
+          aria-hidden="true"
           style={{
             position: "absolute",
             bottom: "30px",
@@ -336,6 +341,7 @@ export default function HomePage() {
         }}
       >
         <div
+          aria-hidden="true"
           className="flicker-text"
           style={{
             fontFamily: "'Cinzel Decorative', cursive",

@@ -21,6 +21,7 @@ export default function Navbar({ user, onLogout }: NavbarProps) {
 
   return (
     <nav
+      aria-label="Main navigation"
       style={{
         position: "sticky",
         top: 0,
@@ -38,6 +39,7 @@ export default function Navbar({ user, onLogout }: NavbarProps) {
     >
       {/* Left accent bar */}
       <div
+        aria-hidden="true"
         style={{
           position: "absolute",
           left: 0,
@@ -51,6 +53,7 @@ export default function Navbar({ user, onLogout }: NavbarProps) {
 
       {/* Corner grid decoration (top-left) */}
       <div
+        aria-hidden="true"
         style={{
           position: "absolute",
           left: "8px",
@@ -62,6 +65,7 @@ export default function Navbar({ user, onLogout }: NavbarProps) {
         }}
       />
       <div
+        aria-hidden="true"
         style={{
           position: "absolute",
           right: "8px",
